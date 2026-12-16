@@ -814,4 +814,16 @@ by('qaFile').onclick=()=>downloadCSV('试点验收用例',[
  ].map(row=>[...row,'','',''])]);
 
 })();
+</script><script>
+(()=>{
+ let values;
+ try{
+  const entry=JSON.parse(sessionStorage.getItem('smt-trial'));
+  sessionStorage.removeItem('smt-trial');
+  if(entry && Date.now()-entry.time<60000 && location.hash==='#12')values=entry.values;
+ }catch{}
+ try{if(window!==parent&&parent.smtTransfer){values=parent.smtTransfer;delete parent.smtTransfer}}catch{}
+ if(!Array.isArray(values)||values.length!==3||!values.every(Number.isFinite))return;
+ ['vol','mins','pct'].forEach((k,i)=>{const inp=document.getElementById('fi-'+k);inp.value=String(values[i]);inp.dispatchEvent(new Event('input',{bubbles:true}))})
+})();
 </script></body></html>
